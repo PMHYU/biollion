@@ -1,0 +1,9 @@
+.env*
+!.env.example
+imports/pdfs/
+imports/out/
+node_modules/
+.next/
+test-results/
+playwright-report/
+.claude/

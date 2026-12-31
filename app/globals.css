@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abyss: #050a14;
+  --color-shallow: #101d33;
+  --color-panel: rgb(11 21 38 / 0.78);
+  --color-line: #1b2c47;
+  --color-foam: #e8f1ff;
+  --color-drift: #8ea3c6;
+  --color-lumen: #4de3ff;
+  --color-coral: #ff5d8f;
+
+  --color-tier-plankton: #8fa3c4;
+  --color-tier-goldfish: #bdeeff;
+  --color-tier-schooler: #4de3ff;
+  --color-tier-rare: #ff5252;
+  --color-tier-deepcut: #9d7bff;
+  --color-tier-mrharts: #ffd166;
+
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-vt323), ui-monospace, monospace;
+  --font-body: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-abyss);
+  color: var(--color-foam);
+  font-family: var(--font-body);
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lumen);
+  outline-offset: 3px;
+}
+
+.glass {
+  background: var(--color-panel);
+  border: 1px solid rgb(125 147 184 / 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.label-caps {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-drift);
+}
+
+.glow-text {
+  text-shadow: 0 0 12px rgb(77 227 255 / 0.55);
+}
+
+.ocean-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.18) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.ocean-vignette {
+  background: radial-gradient(ellipse at 50% 42%, transparent 50%, rgb(2 4 10 / 0.9) 100%);
+}
+
+.ray {
+  position: absolute;
+  top: 0;
+  height: 125vh;
+  background: linear-gradient(to bottom, rgb(200 240 255 / 0.2), rgb(200 240 255 / 0.05) 55%, transparent);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  transform-origin: top center;
+  transform: skewX(var(--ray-skew, 0deg));
+  animation: ray-sway var(--ray-dur, 28s) ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes ray-sway {
+  from {
+    transform: translateX(-2.5vw) skewX(var(--ray-skew, 0deg));
+    opacity: 0.55;
+  }
+  to {
+    transform: translateX(2.5vw) skewX(var(--ray-skew, 0deg));
+    opacity: 1;
+  }
+}
+
+.hadal-glow {
+  background: radial-gradient(ellipse 90% 60% at 50% 115%, rgb(40 90 210 / 0.32), transparent 70%);
+}
+
+@keyframes creature-drift {
+  from {
+    transform: translateX(var(--drift-from, -30vw));
+  }
+  to {
+    transform: translateX(var(--drift-to, 130vw));
+  }
+}
+
+@keyframes creature-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes bio-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes tentacle-sway {
+  0%,
+  100% {
+    transform: skewX(-4deg);
+  }
+  50% {
+    transform: skewX(4deg);
+  }
+}
+
+.creature-drift {
+  animation: creature-drift var(--drift-dur, 90s) linear infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+.creature-bob {
+  animation: creature-bob var(--bob-dur, 3.2s) var(--ease-io) infinite;
+}
+.bio {
+  animation: bio-pulse var(--pulse-dur, 3.4s) ease-in-out infinite;
+  animation-delay: var(--pulse-delay, 0s);
+}
+@keyframes sub-prop {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.25);
+  }
+}
+.sub-prop {
+  animation: sub-prop 0.35s linear infinite;
+}
+
+.tentacles {
+  transform-origin: top center;
+  animation: tentacle-sway 4.5s var(--ease-io) infinite;
+}
+
+@keyframes surface-sail {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+.surface-sail {
+  animation: surface-sail 34s linear infinite;
+}
+
+@keyframes surface-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(1.5deg);
+  }
+}
+.surface-bob {
+  animation: surface-bob 2.6s var(--ease-io) infinite;
+}
+
+@keyframes surface-bob-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+.surface-bob-y {
+  animation: surface-bob-y 2.6s var(--ease-io) infinite;
+}
+
+@keyframes surface-flutter {
+  0%,
+  100% {
+    transform: skewY(0deg) translateY(0);
+  }
+  25% {
+    transform: skewY(-1.2deg) translateY(1px);
+  }
+  75% {
+    transform: skewY(1.2deg) translateY(-1px);
+  }
+}
+.surface-flutter {
+  animation: surface-flutter 1.4s ease-in-out infinite;
+  transform-origin: right center;
+}
+
+@keyframes ship-smoke {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-18px, -26px) scale(1.8);
+    opacity: 0;
+  }
+}
+.ship-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ship-smoke 2.7s ease-out infinite;
+}
+
+@keyframes ship-pennant {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.7);
+  }
+}
+.ship-pennant {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: ship-pennant 0.9s ease-in-out infinite;
+}
+
+@keyframes surface-cloud {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+.surface-cloud {
+  left: 0;
+  animation: surface-cloud var(--cloud-dur, 100s) linear infinite;
+  animation-delay: var(--cloud-delay, 0s);
+}
+
+@keyframes surface-bird {
+  from {
+    left: 105%;
+  }
+  to {
+    left: -10%;
+  }
+}
+.surface-bird {
+  animation: surface-bird var(--bird-dur, 40s) linear infinite;
+  animation-delay: var(--bird-delay, 0s);
+}
+
+@keyframes surface-flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(-0.5);
+  }
+}
+.surface-flap {
+  animation: surface-flap 0.55s ease-in-out infinite;
+}
+
+@keyframes surface-beam {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+.surface-beam {
+  animation: surface-beam 5s ease-in-out infinite alternate;
+  transform-origin: left center;
+}
+
+@keyframes surface-lamp {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.surface-lamp {
+  animation: surface-lamp 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-sail,
+  .surface-bob,
+  .surface-bob-y,
+  .surface-flutter,
+  .surface-cloud,
+  .surface-bird,
+  .surface-flap,
+  .surface-beam,
+  .surface-lamp,
+  .ship-smoke,
+  .ship-pennant,
+  .sub-prop {
+    animation: none;
+  }
+  .surface-sail {
+    transform: translateX(8vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ray,
+  .creature-drift,
+  .creature-bob,
+  .bio,
+  .tentacles {
+    animation: none;
+  }
+}
+[data-reduced-motion="true"] .ray,
+[data-reduced-motion="true"] .creature-drift,
+[data-reduced-motion="true"] .creature-bob,
+[data-reduced-motion="true"] .bio,
+[data-reduced-motion="true"] .tentacles {
+  animation: none;
+}
